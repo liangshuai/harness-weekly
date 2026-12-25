@@ -1,6 +1,6 @@
 # AI Harness 市场观察周报
 
-数据窗口：2026-12-11 — 2026-12-17
+数据窗口：2026-12-18 — 2026-12-24
 
 详细报告：https://harness.mise.fun
 
@@ -8,10 +8,10 @@
 
 | Harness | 周 Token 使用量（万亿） | OpenRouter市场份额 | 周下载量 | 开源贡献者 | 插件数量 | 本周新功能 | 洞察和行动 |
 |---|---|---|---|---|---|---|---|
-| Claude Code | 18.91T（**↑7.2%**） | 20.8% | 1,498.3万（**↑23.7%**） | 57 | 2,129 | 1）/eval-builder（beta）：用历史 PR 回放检验 /code-review 与 REVIEW.md 调整效果（2.1.347）<br>2）/code-review --stack：一次评审整条堆叠分支链，发现按分支归位（2.1.352）<br>3）MCP 工具参数级权限：可对单个参数写 deny/ask 规则（2.1.352） | 洞察：<br>1）评审规则当假设：用历史 PR 回放验证，规则改动也过回归评测<br>2）参数级权限与插件重定向：治理下沉到参数与组织策略层<br>行动：<br>可借鉴历史回放评测与参数级权限，底座把规则变更纳入回归评测、权限做到参数粒度（计划 2026-12-30 前） |
-| Pi | 11.59T（**↑31.3%**） | 12.8% | 1,031.8万（**↓2.3%**） | 313 | 5,623 | 1）GPT-6.3 Astra 上线 openai 与 openai-codex provider（1.10.0，12-11）<br>2）待就绪命名空间：codemode 脚本不再等 MCP 服务器连上才启动（1.10.0）<br>3）llama.cpp 思考档位读自 chat template，选档即开思考（1.10.0） | 洞察：<br>1）待就绪命名空间：「工具还没到」成一等状态，慢速 MCP 不阻塞<br>2）思考档位由模型模板自述：harness 不再硬编码<br>行动：<br>可借鉴待就绪命名空间，底座把延迟就绪的工具做成可等待的一等对象（计划 2026-12-25 前） |
-| Codex | 5.17T（**↑71.2%**） | 5.7% | 3,309.8万（**↑11.9%**） | 478 | 1,408 | 1）/goal 与 Persistent 模式：先发目标再发任务，Tab 可在休眠时改向（0.178.0，12-15）<br>2）新会话默认 GPT-6.3 Astra，可选仅当前线程切换（0.178.0）<br>3）/status 显示月度支出，达限额 70%/85% 预警（0.178.0） | 洞察：<br>1）目标驱动长任务：Agent 围绕目标自主工作，休眠中仍可改向<br>2）支出可见性进 CLI：Agent 用量的成本治理前移到工具层<br>行动：<br>可借鉴目标驱动与支出预警，底座支持可休眠可改向的长任务并做预算提醒（计划 2026-12-31 前） |
-| DeepSeek Harness | 3.30T（**↑33.3%**） | 3.6% | 87.0万（**↑22.8%**） | 59 | 16,018 | 1）0.3.0 进入 RC：新增连接器管理，可从 Codex、Claude Code 导入 MCP 服务器（12-12）<br>2）侧栏对话（实验性）：/side 从当前会话派生并在右侧栏继续（0.3.0-rc.1）<br>3）导入 DeepSeek 会话并提供「聊天模式」（0.3.0-alpha.1，12-11） | 洞察：<br>1）MCP 配置跨 Agent 导入：迁移成本被产品化，连接器层成入口<br>2）待办提醒：给 Agent 加「自我进度核对」原语<br>行动：<br>可借鉴 MCP 配置跨 Agent 导入与待办自检，底座提供迁移工具与进度自检钩子（计划 2026-12-29 前） |
+| Pi | 13.80T（**↑19.1%**） | 16.8% | 1,025.3万（**↓4.7%**） | 313 | 5,718 | 1）配置文件可声明决策模型和图像模型<br>2）Radius 从订阅切换到按量付费时发出提醒<br>3）长对话按渲染耗时调整刷新间隔，跳过未变组件 | 洞察：<br>1）辅助任务可以独立选模型<br>2）长对话只刷新变化的内容，可减少重复渲染<br>行动：<br>为编码、决策和图像处理分别配置默认模型，对比任务成功率和响应时间（计划 2027-01-06 前） |
+| Claude Code | 12.63T（**↓33.2%**） | 15.4% | 1,480.4万（**↑0.2%**） | 57 | 2,362 | 1）多数套餐的 Opus、Sonnet 默认升级至 5.6<br>2）首次向每个连接器发送本地文件前请求确认<br>3）沙箱可为指定路径设置访问前审批 | 洞察：<br>1）文件外发需要区分接收方<br>2）敏感路径可按需放行，减少整库授权<br>行动：<br>按路径和接收方分别授权，记录文件外发的审批依据（计划 2027-01-14 前） |
+| Codex | 4.01T（**↓22.4%**） | 4.9% | 2,903.9万（**↓12.5%**） | 476 | 1,470 | 1）终端和 exec 实时显示 MCP 长任务进度直至完成<br>2）exec 和 review 可用 --effort 设置推理强度<br>3）符合条件的工作区写入会话默认由系统审核权限请求 | 洞察：<br>1）进度可见有助于判断任务是否卡住<br>2）不同评审任务可按复杂度分配推理预算<br>行动：<br>为后台工具调用记录进度和最后更新时间，超时前提示用户（计划 2027-01-08 前） |
+| DeepSeek Harness | 3.25T（**↓1.5%**） | 4.0% | 77.4万（**↓7.1%**） | 62 | 17,144 | 1）0.4 Alpha 支持在同一工作区配置多个本地目录<br>2）可为标题、翻译、时间线和自动审查分别指定模型<br>3）MCP 导入新增 Kimi Code 等三个来源 | 洞察：<br>1）跨仓改动需要明确每个目录的读写范围<br>2）翻译与代码审查对模型能力的要求不同<br>行动：<br>给多仓任务配置目录权限清单，写入前展示涉及的仓库（计划 2027-01-15 前） |
 
 **官方披露**
 
@@ -20,59 +20,69 @@
 
 ## 二、Token使用情况（行业）
 
-- 四家周Token总量 38.97T（环比+22.0%）；周请求总量 3.25亿；份额第一 Claude Code 48.5%；Token环比变化最大 Codex +71.2%
+- 四家周Token总量 33.69T（环比-13.5%）；周请求总量 2.82亿；份额第一 Pi 41.0%；Token环比增速最高 Pi +19.1%
 
 ### 模型使用量及占比
 
 | Harness | 周 Token 使用量 | 样本内 Token 占比 | Token 使用量周环比 | 占比周变化（百分点） | 周模型请求量 |
 |---|---|---|---|---|---|
-| Claude Code | 18.91T | 48.5% | +7.2% | -6.7 | 1.46亿 |
-| Pi | 11.59T | 29.7% | +31.3% | +2.1 | 1.12亿 |
-| Codex | 5.17T | 13.3% | +71.2% | +3.8 | 4,819.0万 |
-| DSH | 3.30T | 8.5% | +33.3% | +0.7 | 1,885.3万 |
+| Pi | 13.80T | 41.0% | +19.1% | +11.2 | 1.19亿 |
+| Claude Code | 12.63T | 37.5% | -33.2% | -11.0 | 8,859.9万 |
+| Codex | 4.01T | 11.9% | -22.4% | -1.4 | 5,548.9万 |
+| DSH | 3.25T | 9.7% | -1.5% | +1.2 | 1,885.6万 |
 
 ### 近四周 Token 使用量趋势（连续七天窗口，Token）
 
-| Harness | 11-26 | 12-03 | 12-10 | 12-17 |
+| Harness | 12-03 | 12-10 | 12-17 | 12-24 |
 |---|---|---|---|---|
-| Claude Code | 11.55T | 12.84T | 17.63T | 18.91T |
-| Pi | 6.44T | 6.86T | 8.82T | 11.59T |
-| Codex | 3.39T | 2.73T | 3.02T | 5.17T |
-| DSH | 2.62T | 2.36T | 2.48T | 3.30T |
+| Pi | 6.86T | 8.82T | 11.59T | 13.80T |
+| Claude Code | 12.84T | 17.63T | 18.91T | 12.63T |
+| Codex | 2.73T | 3.02T | 5.17T | 4.01T |
+| DSH | 2.36T | 2.48T | 3.30T | 3.25T |
+
+**Pi 用量增长分析**
+
+- 本期 Pi 的周 Token 用量增长 19.1%，其中请求量增长 6.2%，单次请求平均消耗增长 12.1%。按自然周（12 月 14—20 日）计算，用量从 9.43T 增至 13.75T，增长约 46%。同期请求量增长 6.1%，单次请求平均消耗从 8.54 万增至 11.75 万 Token，增长 37.5%。
+- DeepSeek V4.1 Flash 1214 是目前证据最强的短期增长来源。本期该模型在 Pi 中的用量从上期的 2.47T 增至 6.15T，同期 1017 版本减少了 2.06T，部分增量可能来自版本切换。
+- Radius 推理服务开始商业化，基于 Pi Durable 的 Pi Roam 于 12 月 21 日发布公开测试版。Pi 正从独立编码助手向开放的 Agent 基础设施演进。Roam 发布晚于上述自然周，后续需分别跟踪直接用户的增长与留存，以及生态应用汇集到 Pi 名下的调用量。
+
+来源：[OpenRouter](https://openrouter.ai/apps/pi) · [Earendil](https://earendil.com/posts/looking-ahead/) · [Pi 更新日志](https://pi.dev/changelog/releases/1.11.0)
 
 ## 三、OpenRouter Top 10 动向
 
-- **新进入 Top 10**：Portkey AI（第9名 · 周 Token 2.02T）——服务：AI 网关/控制平面：路由、缓存、守护与可观测，面向企业 LLM 流量
-  - 集成视角：托管API网关，可作推理接入层而非执行引擎
-- **本周增长最多**：Codex（第5名 · 周 Token 5.17T，环比↑71.2%）——CLI：OpenAI 开源 Rust CLI（npm @openai/codex），另有 SDK
-- **退出 Top 10**：OpenHands（上期第10名）
+- **新进入 Top 10**：OpenHands（第10名 · 周 Token 1.35T）——SDK：开源自主编码 agent 平台（原 OpenDevin），提供 SDK 与自托管/云端运行时，沙箱执行
+  - 集成视角：有 agent SDK，可编程嵌入与编排
+- **本周增长最多**：pi（第2名 · 周 Token 13.80T，环比↑19.1%）——SDK：开源编码 agent，官方 TypeScript SDK 可编程嵌入，npm 分发、扩展生态完善
+- **退出 Top 10**：Portkey AI（上期第9名）
 
 ## 四、AI Coding 行业资讯
 
-1）Go团队12-14披露：近三个月CL同比翻倍以上，「随意贡献」合入率降至30%；新规要求贡献者自查并理解贡献、AI不得列为共同作者；建议开源协作对标（来源：https://go.dev/blog/llm-era ）
+企业披露 AI 辅助研发的交付与评审数据，Claude 5.6 和 GPT-Ada 同日接入 Copilot。
 
-2）JetBrains 12-16实验：不同厂商模型互评代码，有人把关时Astra与Fable交叉评审多救回11.1%（同厂商6.3%），无人把关净收益为零；建议评审加人工过滤（来源：https://blog.jetbrains.com/research/2026/12/multi-code-review/ ）
+1）**Qoder 改用有效需求交付率考核团队**　丁宇在12月17日访谈（23日刊发）中称，团队不再考核代码量。同等人力下，月度需求交付率较年初增加5倍，需求是否有效还看市场份额和口碑。（来源：https://www.aitntnews.com/newDetail.html?newId=32455 ）
 
-3）OpenAI官博12-15：Meesho用Codex SDK建mReview，多Agent找缺陷，独立Agent沿调用链取证后才写入PR，低风险PR由AI放行；建议评审先取证（来源：https://openai.com/business/customer-stories/meesho-code-review-codex/ ）
+2）**淘宝试点自动验收**　淘宝12月18日披露，两支团队从集中评审转向分阶段自动验收，累计交付数百个需求，AI 需求覆盖率达62%，交付周期从21天缩至5.97天。（来源：https://www.infoq.cn/article/KXiE4f3RDyxdaekZcblZ ）
 
-4）实践分享：Oxide技术评审RFD（HN 513分）——产物须为人可读、提交前充分自查、评审意见不得由LLM生成；建议把自查纳入评审门禁（来源：https://rfd.shared.oxide.computer/rfd/0801 ）
+3）**Anthropic 按风险分级评审**　团队按风险安排0、1或2人审批。12月8日披露的每千次变更回滚数从6月的4.9降至10月的1.6（InfoQ 22日报道）。（来源：https://claude.dev/blog/our-prs-doubled-every-45-days/ ）
 
-5）GitHub 12-16发布Copilot Evals指南：把技能职责、好结果标准写成eval，先跑出问题再修技能，并跨模型比较；建议给底座技能配回归eval（来源：https://blog.github.com/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/ ）
+4）**Claude Code 指南区分提示与硬约束**　InfoQ 12月23日解读16日发布的指南，CLAUDE.md 只保留模型难以推断的信息，硬性限制交给拒绝规则、钩子或 CI 检查。（来源：https://claude.dev/blog/rethinking-claude-code-best-practices/ ）
 
-6）GitHub 12-17提出software factory：把团队标准、检查与评审固化成Agent全天运行的流程；Copilot Fusion能耗较Claude Code低41%（来源：https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/ ）
+5）**Databricks 实测多模型分工**　12月15日，团队披露约800名工程师参与的对照实验。主模型将边界明确的子任务交给低成本模型，平均成本降低约30%（InfoQ 23日报道）。（来源：https://www.infoq.com/news/2026/12/databricks-software-factory/ ）
 
-7）JetBrains 12-17：80%的Rust开发者每周使用终端AI Agent（其他开发者73%）；终端Agent已成主流，建议默认纳入研发流程设计（来源：https://blog.jetbrains.com/rust/2026/12/17/state-of-rust-2026/ ）
+6）**Claude 5.6 接入 Copilot**　12月21日，Opus 和 Sonnet 5.6 正式上线。Claude Code 多数套餐默认升级，企业版初始关闭，须由管理员启用。（来源：https://github.com/anthropics/claude-code/releases/tag/v2.1.354 ）
 
-8）OpenAI 12-11发布GPT-6.3 Astra：Terminal-Bench 4.1得67.3%，单任务成本约为Fable 5.2的十分之一；建议纳入编码底座模型评测（来源：https://openai.com/index/introducing-gpt-6-3-astra/ ）
+7）**OpenAI 用 GPT-Ada 并行开发 JS 引擎**　OpenAI 12月21日在 Voyager 公告中披露，约70个 GPT-Ada 智能体并行开发 jillclimb，两天累计运行超3000小时。（来源：https://openai.com/index/voyager/ ）
 
-9）DeepSeek 12-12开源V4.1-Flash-1214：Requesty实测129个真实Go任务解出87.6%、并列第4，单任务0.13美元；建议纳入评测（来源：https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214 ）
+8）**字节用 AgentKit 串联开发与验收**　火山引擎12月19日分享字节内部实践。团队用规格文档明确任务边界和验收标准，多个智能体在沙箱中编码、测试，异常转交人工。（来源：https://aicon.infoq.cn/2026/beijing/presentation/7416 ）
 
-10）JetBrains 12-17：Qwen4-35B-A3B可在12GB GPU上以FP8满编码质量运行、上下文50万token；国产模型做本地编码Agent建议实测（来源：https://blog.jetbrains.com/junie/2026/12/qwen4-35b-junie-local/ ）
+9）**谷歌开源 SpannerCG**　谷歌云12月18日发布代码图索引工具。内部测试中，按图检索比反复扫描文件最多节省50% 的 Token，工具调用最多减少65%。（来源：https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner ）
+
+10）**Pi Roam 开放多人协作**　12月21日，基于 Pi Durable 的开源应用进入公开测试。成员可从桌面端或浏览器加入同一会话，共享应用状态并按权限协作。（来源：https://earendil.com/posts/looking-ahead/ ）
 
 ## 五、口径与来源
 
-- **周 Token 使用量**：OpenRouter app-rankings 数据集，canonical app ID，窗口 2026-12-11 — 2026-12-17；只含OpenRouter可归因渠道，不代表全市场用量。Source: OpenRouter (openrouter.ai/apps), CC BY 4.0.
+- **周 Token 使用量**：OpenRouter app-rankings 数据集，canonical app ID，窗口 2026-12-18 — 2026-12-24；只含OpenRouter可归因渠道，不代表全市场用量。Source: OpenRouter (openrouter.ai/apps), CC BY 4.0.
 - **OpenRouter市场份额**：该应用周Token ÷ 榜单全部应用周Token合计，非四家内部占比（本轮已取得 200 个应用）。
-- **周下载量**：npm downloads API 逐日加总的主包七天下载，含更新、CI 与重复下载，不等于活跃用户。
+- **周下载量**：npm downloads API 最近七个已结算日的主包下载量，含更新、CI 与重复下载，不等于活跃用户。
 - **开源贡献者**：官方公开仓库的 GitHub contributors 数量（非匿名账号，与官网UI同口径）；仅统计公开官方仓库，闭源/内部镜像开发不计入。
 - **插件数量**：来自各产品对应插件市场的公开计数，口径互不相同。
